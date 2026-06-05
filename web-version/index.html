@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文件批量重命名 | 拖拽上传，一键改名</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>📝 文件批量重命名</h1>
+      <p class="subtitle">拖拽上传 → 设置规则 → 预览 → 一键下载，全在浏览器完成</p>
+    </header>
+
+    <!-- 上传区 -->
+    <div class="drop-zone" id="dropZone">
+      <div class="drop-content">
+        <span class="drop-icon">📂</span>
+        <p>拖拽文件到这里，或点击选择</p>
+        <p class="hint">支持任意类型文件，不会上传到服务器</p>
+      </div>
+      <input type="file" id="fileInput" multiple hidden>
+    </div>
+
+    <!-- 文件列表 -->
+    <div class="file-bar" id="fileBar" style="display:none;">
+      <span id="fileCount">0 个文件</span>
+      <button id="clearFilesBtn" class="btn-sm">清空</button>
+    </div>
+
+    <!-- 规则区 -->
+    <section class="rules-section" id="rulesSection" style="display:none;">
+      <h2>重命名规则</h2>
+      <div class="rules-list" id="rulesList"></div>
+      <button id="addRuleBtn" class="btn-add">➕ 添加规则</button>
+    </section>
+
+    <!-- 预览区 -->
+    <section class="preview-section" id="previewSection" style="display:none;">
+      <div class="preview-header">
+        <h2>预览</h2>
+        <span id="conflictWarn" class="conflict-warn" style="display:none;">⚠️ 有命名冲突</span>
+        <button id="downloadBtn" class="btn-primary">📥 下载全部</button>
+      </div>
+      <div class="preview-table-wrap">
+        <table class="preview-table">
+          <thead><tr><th>原文件名</th><th>→</th><th>新文件名</th><th>大小</th></tr></thead>
+          <tbody id="previewBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script src="core.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
